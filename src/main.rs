@@ -29,8 +29,17 @@ async fn main() -> anyhow::Result<()> {
 
     tracing::info!("Initializing Telegram Client...");
     let telegram = telegram::TelegramClient::new();
+    
+    tracing::info!("Initializing Ollama Client...");
+    let ollama = ollama::OllamaClient::new();
+    
+    tracing::info!("Initializing MCP Client...");
+    let mcp = mcp::McpClient::new();
+    
+    tracing::info!("Initializing Gemini Client...");
+    let gemini = gemini::GeminiClient::new();
 
-    let state = Arc::new(AppState { db, telegram });
+    let state = Arc::new(AppState { db, telegram, ollama, mcp, gemini });
     let app = webhook::create_router(state);
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
