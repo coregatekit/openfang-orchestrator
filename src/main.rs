@@ -1,6 +1,7 @@
 mod db;
 mod telegram;
 mod webhook;
+mod ollama;
 
 use std::sync::Arc;
 use webhook::AppState;
