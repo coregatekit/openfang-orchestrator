@@ -35,12 +35,9 @@ pub struct TelegramClient {
 }
 
 impl TelegramClient {
-    pub fn new() -> Self {
+    pub fn new(client: Client) -> Self {
         let token = env::var("TELEGRAM_BOT_TOKEN").expect("TELEGRAM_BOT_TOKEN must be set");
-        Self {
-            client: Client::new(),
-            token,
-        }
+        Self { client, token }
     }
 
     pub async fn send_message(&self, req: SendMessageRequest) -> anyhow::Result<()> {

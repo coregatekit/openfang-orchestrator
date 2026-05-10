@@ -27,17 +27,20 @@ async fn main() -> anyhow::Result<()> {
     tracing::info!("Initializing Database Connection...");
     let db = db::Db::new().await?;
 
+    tracing::info!("Initializing shared HTTP client...");
+    let http_client = reqwest::Client::new();
+
     tracing::info!("Initializing Telegram Client...");
-    let telegram = telegram::TelegramClient::new();
+    let telegram = telegram::TelegramClient::new(http_client.clone());
     
     tracing::info!("Initializing Ollama Client...");
-    let ollama = ollama::OllamaClient::new();
+    let ollama = ollama::OllamaClient::new(http_client.clone());
     
     tracing::info!("Initializing MCP Client...");
-    let mcp = mcp::McpClient::new();
+    let mcp = mcp::McpClient::new(http_client.clone());
     
     tracing::info!("Initializing Gemini Client...");
-    let gemini = gemini::GeminiClient::new();
+    let gemini = gemini::GeminiClient::new(http_client);
 
     let state = Arc::new(AppState { db, telegram, ollama, mcp, gemini });
     let app = webhook::create_router(state);

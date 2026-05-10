@@ -20,14 +20,11 @@ pub struct OllamaClient {
 }
 
 impl OllamaClient {
-    pub fn new() -> Self {
+    pub fn new(client: Client) -> Self {
         let base_url = std::env::var("OLLAMA_URL")
             .unwrap_or_else(|_| "http://ollama.local-ai:11434".to_string());
             
-        Self {
-            client: Client::new(),
-            base_url,
-        }
+        Self { client, base_url }
     }
 
     pub async fn extract_intent(&self, text: &str) -> anyhow::Result<String> {

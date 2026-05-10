@@ -36,7 +36,9 @@ async fn webhook_handler(
         
         if let Some(text) = msg.text {
             tokio::spawn(async move {
-                let _ = process_message(state, chat_id, text).await;
+                if let Err(e) = process_message(state, chat_id, text).await {
+                    tracing::error!(chat_id, "process_message failed: {:?}", e);
+                }
             });
         }
     }

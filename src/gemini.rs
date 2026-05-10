@@ -9,12 +9,9 @@ pub struct GeminiClient {
 }
 
 impl GeminiClient {
-    pub fn new() -> Self {
+    pub fn new(client: Client) -> Self {
         let api_key = env::var("GEMINI_API_KEY").expect("GEMINI_API_KEY must be set");
-        Self {
-            client: Client::new(),
-            api_key,
-        }
+        Self { client, api_key }
     }
 
     pub async fn analyze_data(&self, symbol: &str, raw_data: &str) -> anyhow::Result<String> {
