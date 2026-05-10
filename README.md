@@ -26,7 +26,7 @@ Originally written in Python (FastAPI), this project has been fully rewritten in
 The application relies on the following environment variables (which can be injected via `.env` for local dev or HashiCorp Vault / External Secrets Operator in Kubernetes):
 
 | Variable | Description | Example |
-|---|---|---|
+| --- | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string | `postgres://user:pass@localhost:5432/openfang` |
 | `TELEGRAM_BOT_TOKEN` | Token for your Telegram Bot | `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11` |
 | `GEMINI_API_KEY` | Google AI Studio API Key | `AIzaSyB...` |
@@ -38,9 +38,11 @@ The application relies on the following environment variables (which can be inje
 1. Ensure you have Rust installed (`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`).
 2. Create a `.env` file in the root directory with the variables listed above.
 3. Run the application:
+
    ```bash
    cargo run --release
    ```
+
 4. The server will start on `http://0.0.0.0:3000`.
 
 ## 🐳 Docker Build
@@ -52,4 +54,5 @@ docker build -t openfang-orchestrator:latest .
 ```
 
 ## 📖 Further Reading
+
 For a detailed breakdown of how the migration to Rust was implemented, see the [Rust Rewrite Walkthrough](docs/walkthrough.md).
