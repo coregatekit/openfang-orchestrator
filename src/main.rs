@@ -1,4 +1,9 @@
 mod db;
+mod telegram;
+mod webhook;
+
+use std::sync::Arc;
+use webhook::AppState;
 
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
@@ -17,8 +22,18 @@ async fn main() -> anyhow::Result<()> {
     dotenvy::dotenv().ok();
 
     tracing::info!("Initializing Database Connection...");
-    let _db = db::Db::new().await?;
+    let db = db::Db::new().await?;
 
-    tracing::info!("OpenFang Orchestrator started!");
+    tracing::info!("Initializing Telegram Client...");
+    let telegram = telegram::TelegramClient::new();
+
+    let state = Arc::new(AppState { db, telegram });
+    let app = webhook::create_router(state);
+
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
+    tracing::info!("OpenFang Orchestrator listening on {}", listener.local_addr()?);
+    
+    axum::serve(listener, app).await?;
+
     Ok(())
 }
