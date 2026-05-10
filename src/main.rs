@@ -3,6 +3,7 @@ mod telegram;
 mod webhook;
 mod ollama;
 mod mcp;
+mod gemini;
 
 use std::sync::Arc;
 use webhook::AppState;
